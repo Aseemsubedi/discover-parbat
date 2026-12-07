@@ -59,6 +59,19 @@
       }
     },
     {
+      "@type": "WebPage",
+      "@id": "https://discoverparbat.com/#webpage",
+      "url": "https://discoverparbat.com/",
+      "name": "Discover Parbat | Authentic Himalayan Treks in Nepal",
+      "dateModified": "2026-12-07",
+      "isPartOf": {
+        "@id": "https://discoverparbat.com/#website"
+      },
+      "about": {
+        "@id": "https://discoverparbat.com/#organization"
+      }
+    },
+    {
       "@type": "TravelAgency",
       "@id": "https://discoverparbat.com/#organization",
       "name": "Discover Parbat",
@@ -68,6 +81,7 @@
       "email": "info@discoverparbat.com",
       "address": {
         "@type": "PostalAddress",
+        "addressLocality": "Parbat",
         "addressRegion": "Gandaki Province",
         "addressCountry": "NP"
       },
@@ -83,7 +97,9 @@
       "foundingDate": "2022",
       "founder": {
         "@type": "Person",
-        "name": "Sameer Regmi"
+        "@id": "https://discoverparbat.com/#sameer-regmi",
+        "name": "Sameer Regmi",
+        "url": "https://discoverparbat.com/about#sameer-regmi"
       },
       "contactPoint": [
         {
@@ -197,6 +213,59 @@
           "position": 11,
           "name": "Annapurna Circuit Trek",
           "url": "https://discoverparbat.com/annapurna-circuit-trek"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Discover Parbat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discover Parbat is a locally owned trekking company in Parbat district, Nepal, founded in 2022 by Sameer Regmi. It runs 14 small-group, locally guided treks in the Annapurna, Parbat and Dhaulagiri regions, including the Kokhe Danda Trek it founded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Discover Parbat based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discover Parbat is based in Parbat district, Gandaki Province, just west of Pokhara in Nepal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which treks does Discover Parbat offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We offer 14 treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. They include the Kokhe Danda Trek, Khopra Ridge, Poon Hill, Mardi Himal, Annapurna Base Camp, Pikey Peak, Panchase and Everest View. The full list is on our treks page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a TIMS card for your treks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A TIMS card is not required on any of our treks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you plan a custom trek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If none of our routes fit your dates, we can plan a custom trek around you. Groups stay small and guides and porters are from Parbat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I ask a question or book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email info@discoverparbat.com. We answer every message personally. You can also use our contact page."
+          }
         }
       ]
     }
@@ -1095,6 +1164,18 @@
   .departure-card { flex-direction: column; align-items: flex-start; }
   .months-chart { gap: 4px; }
 }
+.about-intro .about-def { font-size: 1.12rem; color: #333; }
+.about-intro .about-def strong { color: var(--green-dark); font-weight: 600; }
+.home-faq { background: var(--cream); padding: 72px 7%; }
+.home-faq-inner { max-width: 860px; margin: 0 auto; }
+.home-faq .section-header { padding: 0 0 28px; text-align: left; }
+.home-faq .title-divider { margin: 18px 0 0; }
+.home-faq-item { background: var(--white); border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.home-faq-item h3 { font-size: 1.08rem; color: var(--green-dark); margin: 0 0 8px; }
+.home-faq-item p { font-size: 0.98rem; color: #555; line-height: 1.75; margin: 0; }
+.home-faq-item a { color: var(--green-mid); font-weight: 600; }
+.home-faq-updated { font-size: 0.85rem; color: #777; margin: 18px 0 0; }
+@media (max-width: 900px) { .home-faq { padding: 56px 5%; } }
 </style>
 </head>
 <body>
@@ -1177,6 +1258,21 @@
   </div>
 </div>
 
+<!-- ─── ABOUT INTRO ───────────────────────────────────── -->
+<section class="about-intro">
+  <div class="about-intro-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">What Is <span>Discover Parbat?</span></h2>
+      <div class="title-divider"></div>
+    </div>
+    <p class="about-def"><strong>Discover Parbat is a locally owned trekking company in Parbat district, Nepal, founded in 2022 by Sameer Regmi.</strong> It runs 14 small-group, locally guided treks in the Annapurna, Parbat and Dhaulagiri regions, including the Kokhe Danda Trek it founded.</p>
+    <p>Discover Parbat is a small, locally run trekking company from Parbat district, just west of Pokhara in Nepal. We started in 2017 as a Facebook page and social media campaign sharing the hidden places of our home district, spent 2020 walking and mapping new trails with local guides, and became a full trekking company in 2022. Every trek we run is led by guides who grew up on these ridges and in these villages.</p>
+    <p>We are the team behind the <a href="/kokhe-danda-trek">Kokhe Danda Trek</a>, a quiet homestay route to the highest point of Parbat, through the Magar villages of Lespar and Haljure. Beyond our home trail, we guide offbeat routes like the <a href="/khopra-ridge-trek">Khopra Ridge Trek</a> facing Dhaulagiri and the remote <a href="/api-himal-base-camp-trek">Api Himal Base Camp Trek</a> in Far-West Nepal and the <a href="/pikey-peak-trek">Pikey Peak Trek</a> with its Everest sunrise, along with classic Annapurna treks such as <a href="/poonhill-trek">Poon Hill</a>, <a href="/mardi-himal-trek">Mardi Himal</a> and <a href="/annapurna-base-camp-trek">Annapurna Base Camp</a>.</p>
+    <p>Our treks put village life and homestays first, with the mountain views as the reward. Groups stay small, meals are locally sourced, and the money you spend stays in the communities you walk through. If none of our routes fit your dates, we can <a href="/custom-trek">plan a custom trek</a> around you.</p>
+  </div>
+</section>
+
 <!-- ─── WHY TREK WITH US ───────────────────────────────── -->
 <section class="why-section">
   <div class="why-header">
@@ -1205,20 +1301,6 @@
       <h3>Personal from Day One</h3>
       <p>When you write to us, a real person replies. No call centres, no templates — just honest, warm conversation.</p>
     </div>
-  </div>
-</section>
-
-<!-- ─── ABOUT INTRO ───────────────────────────────────── -->
-<section class="about-intro">
-  <div class="about-intro-inner">
-    <div class="section-header">
-      <div class="section-eyebrow">Who We Are</div>
-      <h2 class="section-title">A Local Trekking Company <span>from Parbat, Nepal</span></h2>
-      <div class="title-divider"></div>
-    </div>
-    <p>Discover Parbat is a small, locally run trekking company from Parbat district, just west of Pokhara in Nepal. We started in 2017 as a Facebook page and social media campaign sharing the hidden places of our home district, spent 2020 walking and mapping new trails with local guides, and became a full trekking company in 2022. Every trek we run is led by guides who grew up on these ridges and in these villages.</p>
-    <p>We are the team behind the <a href="/kokhe-danda-trek">Kokhe Danda Trek</a>, a quiet homestay route to the highest point of Parbat, through the Magar villages of Lespar and Haljure. Beyond our home trail, we guide offbeat routes like the <a href="/khopra-ridge-trek">Khopra Ridge Trek</a> facing Dhaulagiri and the remote <a href="/api-himal-base-camp-trek">Api Himal Base Camp Trek</a> in Far-West Nepal and the <a href="/pikey-peak-trek">Pikey Peak Trek</a> with its Everest sunrise, along with classic Annapurna treks such as <a href="/poonhill-trek">Poon Hill</a>, <a href="/mardi-himal-trek">Mardi Himal</a> and <a href="/annapurna-base-camp-trek">Annapurna Base Camp</a>.</p>
-    <p>Our treks put village life and homestays first, with the mountain views as the reward. Groups stay small, meals are locally sourced, and the money you spend stays in the communities you walk through. If none of our routes fit your dates, we can <a href="/custom-trek">plan a custom trek</a> around you.</p>
   </div>
 </section>
 
@@ -1896,6 +1978,42 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ─── FAQ ─────────────────────────────────────── -->
+<section class="home-faq" id="faq">
+  <div class="home-faq-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Common Questions</div>
+      <h2 class="section-title">About <span>Discover Parbat</span></h2>
+      <div class="title-divider"></div>
+    </div>
+      <div class="home-faq-item">
+        <h3>What is Discover Parbat?</h3>
+        <p>Discover Parbat is a locally owned trekking company in Parbat district, Nepal, founded in 2022 by Sameer Regmi. It runs 14 small-group, locally guided treks in the Annapurna, Parbat and Dhaulagiri regions, including the Kokhe Danda Trek it founded.</p>
+      </div>
+      <div class="home-faq-item">
+        <h3>Where is Discover Parbat based?</h3>
+        <p>Discover Parbat is based in Parbat district, Gandaki Province, just west of Pokhara in Nepal.</p>
+      </div>
+      <div class="home-faq-item">
+        <h3>Which treks does Discover Parbat offer?</h3>
+        <p>We offer 14 treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. They include the Kokhe Danda Trek, Khopra Ridge, Poon Hill, Mardi Himal, Annapurna Base Camp, Pikey Peak, Panchase and Everest View. The full list is on our <a href="/treks">treks page</a>.</p>
+      </div>
+      <div class="home-faq-item">
+        <h3>Do I need a TIMS card for your treks?</h3>
+        <p>No. A TIMS card is not required on any of our treks.</p>
+      </div>
+      <div class="home-faq-item">
+        <h3>Can you plan a custom trek?</h3>
+        <p>Yes. If none of our routes fit your dates, we can <a href="/custom-trek">plan a custom trek</a> around you. Groups stay small and guides and porters are from Parbat.</p>
+      </div>
+      <div class="home-faq-item">
+        <h3>How do I ask a question or book?</h3>
+        <p>Email <a href="mailto:info@discoverparbat.com">info@discoverparbat.com</a>. We answer every message personally. You can also use our <a href="/contact">contact page</a>.</p>
+      </div>
+    <p class="home-faq-updated">Last updated <time datetime="2026-12-07">7 December 2026</time></p>
   </div>
 </section>
 

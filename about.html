@@ -834,29 +834,175 @@
   .cta-strip { padding: 50px 5%; flex-direction: column; align-items: flex-start; }
   .story-accent-card { display: none; }
 }
+
+/* ─── EXPERIENCE + FAQ (about) ─────────────────────── */
+.proof-section { padding: 80px 7%; background: var(--white); }
+.proof-inner, .about-faq-inner { max-width: 860px; margin: 0 auto; }
+.proof-updated { font-size: 0.85rem; color: #777; margin: 14px 0 22px; }
+.proof-list { list-style: none; padding: 0; margin: 0; }
+.proof-list li { position: relative; padding: 0 0 14px 26px; font-size: 1rem; color: #555; line-height: 1.75; }
+.proof-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--green-mid), var(--blue-mid)); }
+.proof-list strong { color: var(--green-dark); font-weight: 600; }
+.about-faq-section { padding: 80px 7%; background: var(--cream); }
+.about-faq-item { background: var(--white); border-radius: 12px; padding: 22px 26px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.about-faq-item h3 { font-size: 1.08rem; color: var(--green-dark); margin: 0 0 8px; }
+.about-faq-item p { font-size: 0.98rem; color: #555; line-height: 1.75; margin: 0; }
+.about-faq-item a { color: var(--green-mid); }
+@media (max-width: 700px) { .proof-section, .about-faq-section { padding: 56px 6%; } }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://discoverparbat.com/#sameer-regmi",
-  "name": "Sameer Regmi",
-  "jobTitle": "Founder & Lead Guide",
-  "url": "https://discoverparbat.com/about#sameer-regmi",
-  "image": "https://discoverparbat.com/photo/sameer-regmi.jpg",
-  "worksFor": {
-    "@type": "Organization",
-    "@id": "https://discoverparbat.com/#organization",
-    "name": "Discover Parbat",
-    "url": "https://discoverparbat.com/",
-    "sameAs": [
-      "https://www.facebook.com/discoverparbat",
-      "https://www.instagram.com/discoverparbat",
-      "https://www.youtube.com/@discoverparbat9765",
-      "https://maps.app.goo.gl/wJ8wzmghg8FJQt8T8",
-      "https://www.tripadvisor.com/Attraction_Review-g293891-d27141838-Reviews-Discover_Parbat-Pokhara_Gandaki_Zone_Western_Region.html"
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://discoverparbat.com/about#webpage",
+      "url": "https://discoverparbat.com/about",
+      "name": "About Discover Parbat",
+      "dateModified": "2026-12-07",
+      "isPartOf": {
+        "@id": "https://discoverparbat.com/#website"
+      },
+      "about": {
+        "@id": "https://discoverparbat.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://discoverparbat.com/#organization"
+      }
+    },
+    {
+      "@type": "TravelAgency",
+      "@id": "https://discoverparbat.com/#organization",
+      "name": "Discover Parbat",
+      "url": "https://discoverparbat.com/",
+      "logo": "https://discoverparbat.com/logo.png",
+      "image": "https://discoverparbat.com/og-share.jpg",
+      "email": "info@discoverparbat.com",
+      "description": "Local trekking company from Parbat, Nepal, offering small-group, locally guided treks in the Annapurna, Parbat, Dhaulagiri and Far-West regions, including the Kokhe Danda Trek it founded.",
+      "foundingDate": "2022",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://discoverparbat.com/#sameer-regmi",
+        "name": "Sameer Regmi",
+        "url": "https://discoverparbat.com/about#sameer-regmi"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Parbat",
+        "addressRegion": "Gandaki Province",
+        "addressCountry": "NP"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Parbat District, Nepal"
+        },
+        {
+          "@type": "Place",
+          "name": "Annapurna Region, Nepal"
+        },
+        {
+          "@type": "Place",
+          "name": "Dhaulagiri Region, Nepal"
+        },
+        {
+          "@type": "Place",
+          "name": "Far-West Nepal"
+        }
+      ],
+      "knowsAbout": [
+        "Kokhe Danda Trek",
+        "Khopra Ridge Trek",
+        "Api Himal Base Camp Trek",
+        "Poon Hill Trek",
+        "Trekking in Nepal"
+      ],
+      "sameAs": [
+        "https://www.facebook.com/discoverparbat",
+        "https://www.instagram.com/discoverparbat",
+        "https://www.youtube.com/@discoverparbat9765",
+        "https://maps.app.goo.gl/wJ8wzmghg8FJQt8T8",
+        "https://www.tripadvisor.com/Attraction_Review-g293891-d27141838-Reviews-Discover_Parbat-Pokhara_Gandaki_Zone_Western_Region.html"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://discoverparbat.com/#sameer-regmi",
+      "name": "Sameer Regmi",
+      "jobTitle": "Founder & Lead Guide",
+      "url": "https://discoverparbat.com/about#sameer-regmi",
+      "image": "https://discoverparbat.com/photo/sameer-regmi.jpg",
+      "description": "Trekking guide and landscape photographer from Parbat, Nepal, and founder of Discover Parbat. Has guided for four years, up to Thorong La (5,416 m), and has walked the Annapurna Base Camp and Annapurna I (North) Base Camp routes himself.",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "Parbat District, Nepal"
+      },
+      "knowsAbout": [
+        "Khopra Ridge Trek",
+        "Kokhe Danda Trek",
+        "Annapurna Base Camp Trek",
+        "Annapurna I (North) Base Camp",
+        "Thorong La",
+        "Trekking in Nepal"
+      ],
+      "worksFor": {
+        "@id": "https://discoverparbat.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who runs Discover Parbat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discover Parbat is run by Sameer Regmi, a trekking guide and photographer born and raised in Parbat district, Nepal. He started the company in 2022 and leads treks himself. When you write to us, you are talking to the people who will walk the trail with you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Discover Parbat locally owned?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Discover Parbat is owned and run from Parbat district in Gandaki Province, Nepal, by a founder who is a native of Parbat. Our guides, porters and homestay partners are also local to Parbat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When did Discover Parbat start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discover Parbat began in 2017 as a Facebook page and social media campaign promoting places in Parbat. In 2020 the founder walked and mapped new trails with local guides, and in 2022 it became a trekking company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What treks does Discover Parbat run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We run 14 treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. They include Khopra Ridge, Poon Hill, Mardi Himal, Annapurna Base Camp, Pikey Peak, Panchase and Everest View. The full list is on our treks page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much experience does Discover Parbat have on Khopra Ridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We have run more than 15 Khopra Ridge treks since 2023, with guides and porters from Parbat. Our founder has also walked the Annapurna Base Camp and Annapurna I (North) Base Camp routes himself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I contact Discover Parbat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email info@discoverparbat.com. We answer every message personally. You can also use our contact page."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -949,6 +1095,22 @@
 
       <p>Every trek we run starts and ends here. Our guides are from these villages. Our teahouses are family-run. When you trek with us, your money stays in the community that built these trails.</p>
     </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────── -->
+<section class="proof-section" id="experience">
+  <div class="proof-inner">
+    <span class="section-eyebrow">Why trust us</span>
+    <h2 class="section-title">Experience on <span>these trails</span></h2>
+    <div class="title-divider"></div>
+    <p class="proof-updated">Updated <time datetime="2026-12-07">7 December 2026</time></p>
+    <ul class="proof-list">
+      <li><strong>15+ Khopra Ridge treks since 2023.</strong> We know the route, the lodges and the weather windows first-hand.</li>
+      <li><strong>14 treks in the Annapurna, Parbat and Dhaulagiri regions,</strong> including Kokhe Danda, the route we founded.</li>
+      <li><strong>Our founder has walked Annapurna Base Camp and Annapurna I (North) Base Camp himself</strong> and has guided for four years, as high as Thorong La (5,416 m).</li>
+      <li><strong>Guides, porters and homestay partners from Parbat.</strong> Small groups, and the person who answers your email walks the trail with you.</li>
+    </ul>
   </div>
 </section>
 
@@ -1089,6 +1251,39 @@
         <span>Kokhe Danda Trek · United Kingdom</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─────────────────────────────────────── -->
+<section class="about-faq-section" id="faq">
+  <div class="about-faq-inner">
+    <span class="section-eyebrow">Common questions</span>
+    <h2 class="section-title">About <span>Discover Parbat</span></h2>
+    <div class="title-divider"></div>
+      <div class="about-faq-item">
+        <h3>Who runs Discover Parbat?</h3>
+        <p>Discover Parbat is run by Sameer Regmi, a trekking guide and photographer born and raised in Parbat district, Nepal. He started the company in 2022 and leads treks himself. When you write to us, you are talking to the people who will walk the trail with you.</p>
+      </div>
+      <div class="about-faq-item">
+        <h3>Is Discover Parbat locally owned?</h3>
+        <p>Yes. Discover Parbat is owned and run from Parbat district in Gandaki Province, Nepal, by a founder who is a native of Parbat. Our guides, porters and homestay partners are also local to Parbat.</p>
+      </div>
+      <div class="about-faq-item">
+        <h3>When did Discover Parbat start?</h3>
+        <p>Discover Parbat began in 2017 as a Facebook page and social media campaign promoting places in Parbat. In 2020 the founder walked and mapped new trails with local guides, and in 2022 it became a trekking company.</p>
+      </div>
+      <div class="about-faq-item">
+        <h3>What treks does Discover Parbat run?</h3>
+        <p>We run 14 treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. They include Khopra Ridge, Poon Hill, Mardi Himal, Annapurna Base Camp, Pikey Peak, Panchase and Everest View. The full list is on our <a href="/treks">treks page</a>.</p>
+      </div>
+      <div class="about-faq-item">
+        <h3>How much experience does Discover Parbat have on Khopra Ridge?</h3>
+        <p>We have run more than 15 Khopra Ridge treks since 2023, with guides and porters from Parbat. Our founder has also walked the Annapurna Base Camp and Annapurna I (North) Base Camp routes himself.</p>
+      </div>
+      <div class="about-faq-item">
+        <h3>How do I contact Discover Parbat?</h3>
+        <p>Email <a href="mailto:info@discoverparbat.com">info@discoverparbat.com</a>. We answer every message personally. You can also use our <a href="/contact">contact page</a>.</p>
+      </div>
   </div>
 </section>
 
