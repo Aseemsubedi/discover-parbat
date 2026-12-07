@@ -694,6 +694,17 @@ body { line-height: 1.7; }
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": "https://discoverparbat.com/photo/treks/annapurna-base-camp-trek-route-map.jpg#image",
+      "url": "https://discoverparbat.com/photo/treks/annapurna-base-camp-trek-route-map.jpg",
+      "contentUrl": "https://discoverparbat.com/photo/treks/annapurna-base-camp-trek-route-map.jpg",
+      "width": 2000,
+      "height": 1839,
+      "name": "Annapurna Base Camp Trek route map",
+      "caption": "Schematic route map of the Annapurna Base Camp Trek, showing the day-by-day stages, overnight stops and drives",
+      "representativeOfPage": false
+    },
+    {
       "@type": "WebPage",
       "@id": "https://discoverparbat.com/annapurna-base-camp-trek",
       "url": "https://discoverparbat.com/annapurna-base-camp-trek",
@@ -1335,6 +1346,9 @@ body { line-height: 1.7; }
 .skm .leaflet-tooltip.skm-lbl.small{font-weight:600;font-size:13px;color:var(--skm-mute)}
 .skm .leaflet-tooltip.skm-lbl::before{display:none}
 .skm .leaflet-container{font-family:'DM Sans',sans-serif}
+.skm-static { margin: 26px 0 0; }
+.skm-static img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 8px 24px rgba(60,40,20,.12); }
+.skm-static figcaption { margin-top: 10px; font-size: 0.85rem; color: #666; line-height: 1.5; }
 .skm-mapwrap{position:relative;z-index:0;isolation:isolate}
 .skm-narrow.skm-lowz .leaflet-tooltip.skm-lbl.nz,.skm-lowz .leaflet-tooltip.skm-lbl.mz,.skm-narrow .leaflet-tooltip.skm-lbl.small,.skm-narrow .leaflet-tooltip.skm-lbl.lm{display:none}
 .skm-lm{width:11px;height:11px;transform:rotate(45deg);background:#7a6f62;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -1420,8 +1434,15 @@ body { line-height: 1.7; }
     <li><span class="skm-lm" style="display:inline-block"></span>Nearby landmark</li>
   </ul>
   <p class="skm-note">Route lines join the stops in order and show the general line of the trail, not an exact GPS track. Map data © OpenStreetMap contributors.</p>
-  <noscript><p class="skm-note">The interactive map needs JavaScript. The full day-by-day route is in the <a href="#itinerary">itinerary above</a>.</p></noscript>
+  <noscript><p class="skm-note">The interactive map needs JavaScript. A static route map is below, and the full day-by-day route is in the <a href="#itinerary">itinerary above</a>.</p></noscript>
   </div>
+  <figure class="skm-static">
+    <a href="/photo/treks/annapurna-base-camp-trek-route-map.jpg" target="_blank" rel="noopener">
+      <img src="/photo/treks/annapurna-base-camp-trek-route-map.jpg" width="2000" height="1839" loading="lazy" decoding="async" alt="Static route map of the Annapurna Base Camp Trek: Banau, Lespar, Sarga, Kokhe Danda, Poon Hill, Ghorepani, Tadapani, Chhomrong, Sinuwa, Bamboo, Himalaya, Machhapuchhre Base Camp, Annapurna Base Camp and Jhinu Danda, Nepal">
+    </a>
+    <figcaption>Annapurna Base Camp Trek route map (JPG). Tap to open full size and save it for offline use on the trail. Schematic map: lines join the stops in order and show the general line of the trail, not an exact GPS track.</figcaption>
+  </figure>
+
 </section>
 
 <script>

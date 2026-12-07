@@ -700,6 +700,17 @@ body { line-height: 1.7; }
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": "https://discoverparbat.com/photo/treks/poonhill-trek-route-map.jpg#image",
+      "url": "https://discoverparbat.com/photo/treks/poonhill-trek-route-map.jpg",
+      "contentUrl": "https://discoverparbat.com/photo/treks/poonhill-trek-route-map.jpg",
+      "width": 2000,
+      "height": 1958,
+      "name": "Poon Hill Trek route map",
+      "caption": "Schematic route map of the Poon Hill Trek, showing the day-by-day stages, overnight stops and drives",
+      "representativeOfPage": false
+    },
+    {
       "@type": "WebPage",
       "@id": "https://discoverparbat.com/poonhill-trek",
       "url": "https://discoverparbat.com/poonhill-trek",
@@ -1236,6 +1247,9 @@ body { line-height: 1.7; }
 .skm .leaflet-tooltip.skm-lbl.small{font-weight:600;font-size:13px;color:var(--skm-mute)}
 .skm .leaflet-tooltip.skm-lbl::before{display:none}
 .skm .leaflet-container{font-family:'DM Sans',sans-serif}
+.skm-static { margin: 26px 0 0; }
+.skm-static img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 8px 24px rgba(60,40,20,.12); }
+.skm-static figcaption { margin-top: 10px; font-size: 0.85rem; color: #666; line-height: 1.5; }
 .skm-mapwrap{position:relative;z-index:0;isolation:isolate}
 .skm-narrow .skm-lf{display:none}
 .skm-lowz .leaflet-tooltip.skm-lbl.mz,.skm-narrow .leaflet-tooltip.skm-lbl.small,.skm-narrow .leaflet-tooltip.skm-lbl.lm{display:none}
@@ -1297,8 +1311,15 @@ body { line-height: 1.7; }
     <li><span class="skm-dot small"></span>Passing village</li>
   </ul>
   <p class="skm-note">Route lines join the stops in order and show the general line of the trail, not an exact GPS track. Map data © OpenStreetMap contributors.</p>
-  <noscript><p class="skm-note">The interactive map needs JavaScript. The full day-by-day route is in the <a href="#itinerary">itinerary above</a>.</p></noscript>
+  <noscript><p class="skm-note">The interactive map needs JavaScript. A static route map is below, and the full day-by-day route is in the <a href="#itinerary">itinerary above</a>.</p></noscript>
   </div>
+  <figure class="skm-static">
+    <a href="/photo/treks/poonhill-trek-route-map.jpg" target="_blank" rel="noopener">
+      <img src="/photo/treks/poonhill-trek-route-map.jpg" width="2000" height="1958" loading="lazy" decoding="async" alt="Static route map of the Poon Hill Trek: Banthati, Ghorepani, Poon Hill, Phulbari, Kokhe Danda, Dhima Danda, Jaljala, Lespar, Haljure and Banau, Nepal">
+    </a>
+    <figcaption>Poon Hill Trek route map (JPG). Tap to open full size and save it for offline use on the trail. Schematic map: lines join the stops in order and show the general line of the trail, not an exact GPS track.</figcaption>
+  </figure>
+
 </section>
 
 <script>
