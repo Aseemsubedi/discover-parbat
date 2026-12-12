@@ -236,3 +236,37 @@ document.addEventListener('DOMContentLoaded', () => {
     items.forEach(function (x) { io.observe(x[1]); });
   }
 })();
+
+// Mobile/tablet: show cost + inclusions below the route map, above the FAQ.
+// Desktop keeps them in the sidebar. Same markup, just moved.
+(function () {
+  const mq = window.matchMedia('(max-width: 1024px)');
+  function placeCost() {
+    const sidebar = document.querySelector('.sidebar');
+    const faq = document.querySelector('.left-col .trek-faq');
+    const pricing = document.querySelector('.pricing-card');
+    const includes = document.querySelector('.includes-card');
+    if (!sidebar || !faq || !pricing || !includes) return;
+    let slot = document.getElementById('mobile-cost-slot');
+    if (mq.matches) {
+      if (!slot) {
+        slot = document.createElement('div');
+        slot.id = 'mobile-cost-slot';
+        slot.style.cssText = 'display:flex;flex-direction:column;gap:20px;margin:0 0 40px;';
+        faq.parentNode.insertBefore(slot, faq);
+      }
+      if (pricing.parentNode !== slot) {
+        slot.appendChild(pricing);
+        slot.appendChild(includes);
+      }
+    } else if (pricing.parentNode !== sidebar) {
+      sidebar.insertBefore(includes, sidebar.firstChild);
+      sidebar.insertBefore(pricing, includes);
+      if (slot) slot.remove();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeCost);
+  else placeCost();
+  if (mq.addEventListener) mq.addEventListener('change', placeCost);
+  else if (mq.addListener) mq.addListener(placeCost);
+})();
