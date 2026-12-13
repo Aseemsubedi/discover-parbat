@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WFS109C0DS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WFS109C0DS');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Updates | Discover Parbat</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=4">
+<script src="/main.js?v=6" defer></script>
+<style>
+body { background: #f7f4ef; }
+.thank-wrap {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 110px 7% 70px;
+}
+.thank-card {
+  width: min(760px, 100%);
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 16px;
+  box-shadow: 0 16px 45px rgba(0,0,0,0.08);
+  padding: 34px 32px;
+}
+.thank-card h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  color: #1a3d2b;
+  margin-bottom: 10px;
+}
+.thank-card p {
+  color: #3d3d3d;
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+.next-steps {
+  margin: 16px 0;
+  padding-left: 18px;
+  color: #333;
+}
+.next-steps li { margin-bottom: 8px; }
+.cta-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #2d6a4f, #1a6fa8);
+}
+.btn-ghost {
+  color: #1a3d2b;
+  border: 1px solid rgba(26,61,43,0.25);
+  background: #fff;
+}
+.emergency {
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+.emergency a {
+  color: #2d6a4f;
+  font-weight: 700;
+  text-decoration: none;
+}
+.emergency a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .thank-wrap { padding: 96px 4% 44px; }
+  .thank-card { padding: 26px 16px; border-radius: 14px; }
+  .thank-card p { font-size: 0.95rem; }
+  .next-steps { padding-left: 16px; }
+  .cta-row { gap: 10px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header id="main-header">
+  <div class="logo"><a href="/" aria-label="Discover Parbat home"><img src="/logo.png" alt="Discover Parbat"></a></div>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/treks">Treks</a></li>
+      <li><a href="/custom-trek">Custom Trek</a></li>
+      <li><a href="/articles">Articles</a></li>
+      <li><a href="/shop">Shop</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
+</header>
+<div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/treks">Treks</a></li>
+    <li><a href="/custom-trek">Custom Trek</a></li>
+    <li><a href="/articles">Articles</a></li>
+    <li><a href="/shop">Shop</a></li>
+  </ul>
+</div>
+
+<main class="thank-wrap">
+  <section class="thank-card" id="subCard">
+    <h1 id="subTitle">You're subscribed</h1>
+    <p id="subText">Thanks for confirming. We'll email you whenever we publish a new article on trails, weather and routes in Nepal.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/articles">Read our articles</a>
+      <a class="btn btn-ghost" href="/treks">See our treks</a>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var s = new URLSearchParams(location.search).get('s');
+  var t = document.getElementById('subTitle'), p = document.getElementById('subText');
+  if (s === 'unsubscribed') {
+    t.textContent = "You're unsubscribed";
+    p.textContent = "You won't get any more article emails from us. If that was a mistake, you can sign up again at the end of any of our English articles.";
+  } else if (s !== 'confirmed') {
+    t.textContent = 'This link has expired';
+    p.textContent = 'This confirmation or unsubscribe link is no longer valid. Sign up again at the end of any English article, or email us at info@discoverparbat.com and we will sort it out.';
+  } else if (typeof gtag === 'function') {
+    gtag('event', 'newsletter_confirmed');
+  }
+})();
+</script>
+</body>
+</html>

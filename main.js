@@ -310,3 +310,103 @@ DP.formatShopMessage = function (d) {
     d.note || 'None'
   ].join('\n');
 };
+
+/* ── Article email updates (English articles only) ───────────────── */
+(function () {
+  if ((document.documentElement.lang || '').toLowerCase().indexOf('en') !== 0) return;
+  var isArticle = Array.prototype.some.call(
+    document.querySelectorAll('script[type="application/ld+json"]'),
+    function (s) { return /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle)"/.test(s.textContent); }
+  );
+  var host = document.querySelector('article');
+  if (!isArticle || !host || document.getElementById('dpSub')) return;
+
+  var ENDPOINT = 'https://waorryrsgdfvhujreuvq.supabase.co/functions/v1/dp-subscribe';
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#dpSub{background:#fff;color:#14231b;border:1px solid rgba(26,61,43,.16);border-radius:14px;padding:24px 28px;margin:40px 0 8px;clear:both;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:12px 28px;align-items:center}' +
+    '.dp-sub-eye{font:700 .68rem/1 "DM Sans",sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#2d6a4f}' +
+    '#dpSub h2{font-family:"Cormorant Garamond",serif!important;font-weight:600!important;font-size:1.55rem!important;line-height:1.2!important;margin:8px 0 6px!important;color:#1a3d2b!important;border:0!important;padding:0!important;background:none!important;text-align:left!important}#dpSub h2::before,#dpSub h2::after{display:none!important;content:none!important}' +
+    '#dpSub p{font:400 .92rem/1.55 "DM Sans",sans-serif;color:#3d4b44!important;margin:0!important}' +
+    '.dp-sub form{display:flex;flex-direction:column;gap:8px;margin:0}' +
+    '.dp-sub-row{display:flex;gap:8px}' +
+    '.dp-sub input[type=email]{flex:1;min-width:0;padding:13px 15px;border-radius:10px;border:1px solid rgba(26,61,43,.25);background:#f5f8f6;color:#14231b;font:400 1rem "DM Sans",sans-serif;margin:0}' +
+    '.dp-sub input[type=email]::placeholder{color:#7a8a81}' +
+    '.dp-sub input[type=email]:focus{outline:2px solid #52b788;outline-offset:1px;background:#fff}' +
+    '.dp-sub button{padding:13px 22px;border:0;border-radius:10px;background:#1a3d2b;color:#fff;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;white-space:nowrap;margin:0}' +
+    '.dp-sub button:hover{background:#2d6a4f}.dp-sub button[disabled]{opacity:.6;cursor:wait}' +
+    '.dp-sub small{font:400 .76rem/1.5 "DM Sans",sans-serif;color:#6b7b72}' +
+    '.dp-sub-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.dp-sub-msg{font:500 .93rem/1.5 "DM Sans",sans-serif;padding:13px 15px;border-radius:10px;background:#e3f4ea;color:#1a3d2b}' +
+    '.dp-sub-msg.err{background:#fdecea;color:#8a1c15}' +
+    '@media(max-width:760px){#dpSub{grid-template-columns:1fr;padding:22px 20px}#dpSub h2{font-size:1.4rem!important}}' +
+    '@media(max-width:480px){.dp-sub-row{flex-direction:column}}';
+  document.head.appendChild(css);
+
+  var sec = document.createElement('section');
+  sec.className = 'dp-sub';
+  sec.setAttribute('data-nosnippet', '');
+  sec.id = 'dpSub';
+  sec.setAttribute('aria-labelledby', 'dpSubTitle');
+  sec.innerHTML =
+      '<div>' +
+        '<span class="dp-sub-eye">From the trail, by email</span>' +
+        '<h2 id="dpSubTitle">Get our new articles in your inbox</h2>' +
+        '<p>Trail conditions, weather updates and new routes from our local team in Parbat. One email when we publish, nothing else.</p>' +
+      '</div>' +
+      '<form novalidate>' +
+        '<div class="dp-sub-row">' +
+          '<label for="dpSubEmail" class="dp-sub-hp">Email address</label>' +
+          '<input id="dpSubEmail" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>' +
+          '<button type="submit">Subscribe</button>' +
+        '</div>' +
+        '<div class="dp-sub-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>' +
+        '<small>We\'ll send a quick email to confirm. Unsubscribe anytime with one click.</small>' +
+      '</form>';
+  // Place directly below the article's "Ask us / Plan a trek" box; fall back to the end of the article.
+  var cta = null;
+  Array.prototype.some.call(document.querySelectorAll('[class*="-cta-wrap"]'), function (el) {
+    if (host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !host.contains(el)) { cta = el; return true; }
+    return false;
+  });
+  if (cta) {
+    var inner = cta.firstElementChild;
+    var fit = function () { if (inner) sec.style.maxWidth = inner.getBoundingClientRect().width + 'px'; };
+    sec.style.margin = '18px auto 0';
+    cta.appendChild(sec);
+    fit();
+    window.addEventListener('resize', fit);
+  } else {
+    host.appendChild(sec);
+  }
+
+  var form = sec.querySelector('form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    var btn = form.querySelector('button');
+    var old = form.querySelector('.dp-sub-msg');
+    if (old) old.remove();
+    function say(text, err) {
+      var m = document.createElement('div');
+      m.className = 'dp-sub-msg' + (err ? ' err' : '');
+      m.textContent = text;
+      form.appendChild(m);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please enter a valid email address.', true); return; }
+    btn.disabled = true;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, website: form.website.value, page: location.pathname })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function () {
+        form.querySelector('.dp-sub-row').style.display = 'none';
+        form.querySelector('small').style.display = 'none';
+        say('Almost done. Check your inbox (and spam folder) for a confirmation email from info@discoverparbat.com.');
+        if (window.DP && DP.trackEvent) DP.trackEvent('newsletter_signup', 'article_form');
+      })
+      .catch(function () { btn.disabled = false; say('Something went wrong. Please try again, or email us at info@discoverparbat.com.', true); });
+  });
+})();
