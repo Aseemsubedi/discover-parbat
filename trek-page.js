@@ -20,6 +20,19 @@ function toggleFaq(btn) {
   if (!isOpen) item.classList.add('open');
 }
 
+// Email + confirm email must match (typos lose real bookings)
+function dpEmailsMatch(noFocus) {
+  const a = document.getElementById('bk-email');
+  const b = document.getElementById('bk-email-confirm');
+  const err = document.getElementById('bk-email-error');
+  if (!a || !b) return true;
+  const ok = a.value.trim().toLowerCase() === b.value.trim().toLowerCase();
+  b.classList.toggle('is-invalid', !ok);
+  if (err) err.hidden = ok;
+  if (!ok && !noFocus) b.focus();
+  return ok;
+}
+
 async function handleBookingSubmit(event) {
   event.preventDefault();
 
@@ -33,10 +46,7 @@ async function handleBookingSubmit(event) {
   const pax = document.getElementById('bk-pax').value;
   const special = document.getElementById('bk-special').value.trim();
 
-  if (!email && !whatsapp) {
-    alert('Please provide at least one contact option: Gmail or WhatsApp.');
-    return;
-  }
+  if (!dpEmailsMatch()) return;
 
   const payload = new URLSearchParams({
     type: 'booking',
@@ -109,6 +119,23 @@ function buildTrekDropdown() {
 
 document.addEventListener('DOMContentLoaded', () => {
   buildTrekDropdown();
+
+  const emailConfirm = document.getElementById('bk-email-confirm');
+  if (emailConfirm) {
+    const recheck = () => {
+      const err = document.getElementById('bk-email-error');
+      if (err && !err.hidden) {
+        const a = document.getElementById('bk-email').value.trim().toLowerCase();
+        if (a === emailConfirm.value.trim().toLowerCase()) {
+          err.hidden = true;
+          emailConfirm.classList.remove('is-invalid');
+        }
+      }
+    };
+    emailConfirm.addEventListener('input', recheck);
+    document.getElementById('bk-email').addEventListener('input', recheck);
+    emailConfirm.addEventListener('blur', () => { if (emailConfirm.value.trim()) dpEmailsMatch(true); });
+  }
 
   const dateInput = document.getElementById('bk-date');
   if (dateInput) {

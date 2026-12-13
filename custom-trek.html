@@ -199,6 +199,8 @@ body { line-height: 1.7; }
   .cards { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
 }
+.field-error { font-size: 0.76rem; color: #b42318; line-height: 1.4; margin-top: 4px; }
+.field input.is-invalid { border-color: #d92d20; box-shadow: 0 0 0 3px rgba(217,45,32,0.12); }
 </style>
 </head>
 <body>
@@ -264,8 +266,13 @@ body { line-height: 1.7; }
           <input id="ct-name" required placeholder="Your full name">
         </div>
         <div class="field">
-          <label for="ct-email">Gmail (optional)</label>
-          <input id="ct-email" type="email" placeholder="you@gmail.com">
+          <label for="ct-email">Email *</label>
+          <input id="ct-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="ct-email-confirm">Confirm Email *</label>
+          <input id="ct-email-confirm" type="email" placeholder="Type your email again" autocomplete="off" required>
+          <small class="field-error" id="ct-email-error" hidden>Emails don't match. Please check for typos.</small>
         </div>
         <div class="field">
           <label for="ct-whatsapp">WhatsApp (optional)</label>
@@ -317,7 +324,7 @@ body { line-height: 1.7; }
           <button class="btn-submit" type="submit">Send Custom Trek Request</button>
         </div>
       </div>
-      <p class="small-note">Please provide at least one contact option: Gmail or WhatsApp.</p>
+      <p class="small-note">We'll reply to your email, so please double-check it. WhatsApp is optional if you'd also like to chat there.</p>
       <p id="prefill-banner" class="prefill-banner" style="display:none;"></p>
     </form>
   </section>
@@ -365,6 +372,26 @@ body { line-height: 1.7; }
 </footer>
 
 <script>
+function emailsMatch(noFocus) {
+  const a = document.getElementById('ct-email');
+  const b = document.getElementById('ct-email-confirm');
+  const err = document.getElementById('ct-email-error');
+  const ok = a.value.trim().toLowerCase() === b.value.trim().toLowerCase();
+  b.classList.toggle('is-invalid', !ok);
+  err.hidden = ok;
+  if (!ok && !noFocus) b.focus();
+  return ok;
+}
+(function () {
+  const a = document.getElementById('ct-email');
+  const b = document.getElementById('ct-email-confirm');
+  const err = document.getElementById('ct-email-error');
+  const recheck = () => { if (!err.hidden && a.value.trim().toLowerCase() === b.value.trim().toLowerCase()) { err.hidden = true; b.classList.remove('is-invalid'); } };
+  a.addEventListener('input', recheck);
+  b.addEventListener('input', recheck);
+  b.addEventListener('blur', () => { if (b.value.trim()) emailsMatch(true); });
+})();
+
 async function handleCustomSubmit(event) {
   event.preventDefault();
   const name = document.getElementById('ct-name').value.trim();
@@ -378,10 +405,7 @@ async function handleCustomSubmit(event) {
   const trek = document.getElementById('ct-trek').value.trim();
   const note = document.getElementById('ct-note').value.trim();
 
-  if (!email && !whatsapp) {
-    alert('Please provide at least one contact option: Gmail or WhatsApp.');
-    return;
-  }
+  if (!emailsMatch()) return;
 
   const payload = new URLSearchParams({
     type: 'custom',

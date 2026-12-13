@@ -46,9 +46,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css?v=4">
-<link rel="stylesheet" href="/trek-page.css?v=4">
+<link rel="stylesheet" href="/trek-page.css?v=5">
 <script src="main.js?v=5" defer></script>
-<script src="/trek-page.js?v=5" defer></script>
+<script src="/trek-page.js?v=6" defer></script>
 <style>
 /* ─── PAGE BODY OVERRIDE ───────────────────────────── */
 body { line-height: 1.7; }
@@ -2455,8 +2455,14 @@ Thankyou Sameer!!</p>
           </div>
 
           <div class="booking-field">
-            <label for="bk-email">Email (optional)</label>
-            <input id="bk-email" name="email" type="email" placeholder="you@example.com">
+            <label for="bk-email">Email *</label>
+            <input id="bk-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="booking-field">
+            <label for="bk-email-confirm">Confirm Email *</label>
+            <input id="bk-email-confirm" type="email" placeholder="Type your email again" autocomplete="off" required>
+            <small class="booking-error" id="bk-email-error" hidden>Emails don't match. Please check for typos.</small>
           </div>
 
           <div class="booking-field">
@@ -2507,7 +2513,7 @@ Thankyou Sameer!!</p>
           </div>
         </div>
 
-        <p class="booking-note">Please provide at least one contact option (email or WhatsApp). You can choose "Not sure yet" for trek or pax if you are still deciding.</p>
+        <p class="booking-note">We'll reply to your email, so please double-check it. WhatsApp is optional if you'd also like to chat there. You can choose "Not sure yet" for trek or pax if you are still deciding.</p>
 
         <div class="booking-actions">
           <button type="submit" class="booking-submit">Send Booking Request</button>
@@ -2612,8 +2618,7 @@ Thankyou Sameer!!</p>
     const pax = document.getElementById('bk-pax').value;
     const special = document.getElementById('bk-special').value.trim();
 
-    if (!email && !whatsapp) {
-      alert('Please provide at least one contact option: email or WhatsApp.');
+    if (typeof dpEmailsMatch === 'function' && !dpEmailsMatch()) {
       return;
     }
 

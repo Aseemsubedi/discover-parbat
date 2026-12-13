@@ -738,6 +738,15 @@ body { line-height: 1.7; }
   border-color: var(--green-mid);
   box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
 }
+.booking-error {
+  font-size: 0.76rem;
+  color: #b42318;
+  line-height: 1.4;
+}
+.booking-field input.is-invalid {
+  border-color: #d92d20;
+  box-shadow: 0 0 0 3px rgba(217,45,32,0.12);
+}
 .booking-note {
   margin-top: 2px;
   font-size: 0.78rem;
