@@ -86,7 +86,8 @@ const DP_TREKS = [
   'Khopra Ridge Trek',
   'Pikey Peak Trek',
   'Annapurna Base Camp Trek',
-  'Annapurna Circuit Trek'
+  'Annapurna Circuit Trek',
+  'Lower Mustang Trek'
   // add new treks here, e.g. 'New Trek Name',
 ];
 
