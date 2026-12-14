@@ -8,6 +8,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  try{var dpNt=location.search;if(/[?&]notrack=1/.test(dpNt))localStorage.setItem('dp_notrack','1');if(/[?&]notrack=0/.test(dpNt))localStorage.removeItem('dp_notrack');if(localStorage.getItem('dp_notrack')==='1')window['ga-disable-G-WFS109C0DS']=true;}catch(e){}
   gtag('config', 'G-WFS109C0DS');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
