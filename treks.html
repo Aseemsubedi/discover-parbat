@@ -22,7 +22,7 @@
 
 
 <!-- SEO -->
-<meta name="description" content="Browse all 14 Discover Parbat treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
+<meta name="description" content="Browse all 14 Discover Parbat trekking routes, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
 <meta name="robots" content="max-image-preview:large">
 <meta name="keywords" content="Parbat trekking, Nepal trek, Kokhe Danda trek, Mardi Himal, Khopra Ridge, Annapurna trek, Himalayan trekking, local guides Nepal">
 <!-- Social sharing -->
@@ -30,7 +30,7 @@
 <meta property="fb:pages" content="336350280134568">
 <meta property="og:site_name" content="Discover Parbat">
 <meta property="og:title" content="Himalayan Treks in Nepal | Discover Parbat">
-<meta property="og:description" content="Browse all 14 Discover Parbat treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
+<meta property="og:description" content="Browse all 14 Discover Parbat trekking routes, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
 <meta property="og:url" content="https://discoverparbat.com/treks">
 <meta property="og:image" content="https://discoverparbat.com/photo/treks/kokhe-danda-teahouse-annapurna-view.jpg">
 <meta property="og:image:secure_url" content="https://discoverparbat.com/og-share.jpg">
@@ -40,7 +40,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Himalayan Treks in Nepal | Discover Parbat">
-<meta name="twitter:description" content="Browse all 14 Discover Parbat treks, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
+<meta name="twitter:description" content="Browse all 14 Discover Parbat trekking routes, from a 3-day Kokhe Danda hike to the 14-day Api Himal Base Camp trek. Locally guided, small groups, offbeat Nepal trails.">
 <meta name="twitter:image" content="https://discoverparbat.com/photo/treks/kokhe-danda-teahouse-annapurna-view.jpg">
 <meta name="twitter:image:alt" content="Himalayan Treks in Nepal | Discover Parbat">
 <meta name="theme-color" content="#1a3d2b">
@@ -69,7 +69,8 @@
     {"@type": "ListItem", "position": 11, "name": "Pikey Peak Trek",                "url": "https://discoverparbat.com/pikey-peak-trek"},
     {"@type": "ListItem", "position": 12, "name": "Panchase Trek", "url": "https://discoverparbat.com/panchase-trek"},
     {"@type": "ListItem", "position": 13, "name": "Everest View Trek",              "url": "https://discoverparbat.com/everest-view-trek"},
-    {"@type": "ListItem", "position": 14, "name": "Lower Mustang Trek",             "url": "https://discoverparbat.com/lower-mustang-trek"}
+    {"@type": "ListItem", "position": 14, "name": "Lower Mustang Trek",             "url": "https://discoverparbat.com/lower-mustang-trek"},
+    {"@type": "ListItem", "position": 15, "name": "Api Himal Base Camp Trek",       "url": "https://discoverparbat.com/api-himal-base-camp-trek"}
   ]
 }
 </script>
@@ -699,7 +700,7 @@
     <button type="button" class="tk-chip" data-filter="mid">6–10 days</button>
     <button type="button" class="tk-chip" data-filter="long">11+ days</button>
   </div>
-  <span class="tk-count" id="tk-count" aria-live="polite">Showing 11 treks</span>
+  <span class="tk-count" id="tk-count" aria-live="polite">Showing 14 routes</span>
 </div>
 
 <!-- ─── FEATURED: SIGNATURE TREK ───────────────────── -->
@@ -742,7 +743,7 @@
 
   <div class="tk-grid">
 
-    <a class="tk-card" href="/short-kokhe-danda-trek" data-diff="easy" data-days="3">
+    <a class="tk-card" href="/short-kokhe-danda-trek" data-diff="easy" data-days="3" data-route="kokhe-danda">
       <div class="tk-card-img">
         <img src="photo/treks/kokhe-danda-teahouse-annapurna-view.jpg" alt="3-day Kokhe Danda hike from Pokhara, Parbat" loading="lazy">
         <span class="tk-days"><svg><use href="#i-cal"/></svg>3 Days</span>
@@ -1125,20 +1126,22 @@
     }
 
     function apply(f) {
-      let shown = 0;
+      // Count routes, not cards: the 3-day hike is a version of the Kokhe Danda route
+      const routes = new Set();
       cards.forEach((c) => {
         const ok = matches(c.dataset.diff, Number(c.dataset.days), f);
         c.hidden = !ok;
-        if (ok) shown++;
+        if (ok) routes.add(c.dataset.route || c.getAttribute('href'));
       });
       groups.forEach((g) => {
         g.hidden = !g.querySelector('.tk-card:not([hidden])');
       });
       const featOk = matches(featuredData.diff, featuredData.days, f);
       featured.hidden = !featOk;
-      if (featOk) shown++;
+      if (featOk) routes.add('kokhe-danda');
+      const shown = routes.size;
 
-      count.textContent = 'Showing ' + shown + (shown === 1 ? ' trek' : ' treks');
+      count.textContent = 'Showing ' + shown + (shown === 1 ? ' route' : ' routes');
       empty.classList.toggle('is-visible', shown === 0);
     }
 
