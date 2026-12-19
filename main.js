@@ -364,7 +364,18 @@ DP.formatShopMessage = function (d) {
         '<div class="dp-sub-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>' +
         '<small>We\'ll send a quick email to confirm. Unsubscribe anytime with one click.</small>' +
       '</form>';
-  // Place directly below the article's "Ask us / Plan a trek" box; fall back to the end of the article.
+  // Place where the article ends, just above its FAQ heading.
+  var faq = null;
+  Array.prototype.some.call(host.querySelectorAll('h2'), function (h) {
+    if (/faq$/i.test(h.id || '') || /frequently asked|\bfaqs?\b|common questions/i.test(h.textContent || '')) { faq = h; return true; }
+    return false;
+  });
+  if (faq) {
+    sec.style.margin = '40px 0 36px';
+    faq.parentNode.insertBefore(sec, faq);
+    return;
+  }
+  // No FAQ: place directly below the article's "Ask us / Plan a trek" box; fall back to the end of the article.
   var cta = null;
   Array.prototype.some.call(document.querySelectorAll('[class*="-cta-wrap"]'), function (el) {
     if (host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !host.contains(el)) { cta = el; return true; }

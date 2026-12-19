@@ -49,7 +49,7 @@ $bodyHtml = (string)($article['body_html'] ?? '');
 ]); ?>
 <link rel="icon" type="image/png" href="/logo.png" sizes="32x32">
 <link rel="stylesheet" href="/styles.css?v=5">
-<script src="/main.js?v=5" defer></script>
+<script src="/main.js?v=7" defer></script>
 <style>
 body { line-height: 1.75; }
 .hero-article {
