@@ -35,6 +35,6 @@
   <div class="footer-bottom">
     <p>© Discover Parbat <?= date('Y') ?>. All rights reserved.</p>
     <p class="footer-credit"><span class="footer-credit-label">Developed by</span> <a href="https://anc.com.np" target="_blank" rel="noopener">Aseem &amp; Consulting</a></p>
-    <p class="footer-tagline">Walk slow, go far.</p>
+    <p class="footer-tagline"><a href="/about#every-step-stays-local">Every step stays local <span aria-hidden="true">→</span></a></p>
   </div>
 </footer>

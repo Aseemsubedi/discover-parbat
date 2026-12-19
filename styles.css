@@ -197,6 +197,9 @@ footer::before {
 .footer-bottom > .footer-tagline { justify-self: end; text-align: right; }
 .footer-bottom p { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin: 0; }
 .footer-tagline  { font-size: 0.8rem; color: rgba(255,255,255,0.35); font-style: italic; }
+.footer-tagline a { color: rgba(255,255,255,0.75); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); text-underline-offset: 3px; transition: color var(--transition), text-decoration-color var(--transition); }
+.footer-tagline a:hover { color: var(--white); text-decoration-color: var(--green-light); }
+.footer-tagline a span { color: var(--green-light); }
 .footer-credit {
   justify-self: center;
   display: inline-flex;
