@@ -116,6 +116,7 @@ DP.WHATSAPP_NUMBER = '9779867649780';
 /* GA4 enquiry tracking
    - "generate_lead": only when an inquiry form email was actually sent (confirmed lead)
    - "contact_click": WhatsApp / email / phone link clicks and the WhatsApp fallback
+   - "homepage_contact": clicks on the homepage contact strip buttons (method: whatsapp / email_info / email_gmail)
      (the visitor may not press send, so these are not counted as leads) */
 DP.trackEvent = function (name, method, extra) {
   if (typeof gtag !== 'function') return;
@@ -135,6 +136,15 @@ document.addEventListener('click', function (e) {
   const a = e.target.closest ? e.target.closest('a') : null;
   if (!a) return;
   const href = a.getAttribute('href') || '';
+  /* Homepage contact strip (below reviews): own event, not counted as contact_click */
+  if (a.closest('.contact-strip')) {
+    let m = 'other';
+    if (/wa\.me|api\.whatsapp\.com|^whatsapp:/i.test(href)) m = 'whatsapp';
+    else if (/^mailto:info@/i.test(href)) m = 'email_info';
+    else if (/^mailto:discoverparbat@gmail/i.test(href)) m = 'email_gmail';
+    DP.trackEvent('homepage_contact', m);
+    return;
+  }
   if (/wa\.me|api\.whatsapp\.com|^whatsapp:/i.test(href)) DP.trackContactClick('whatsapp');
   else if (href.indexOf('mailto:') === 0) DP.trackContactClick('email');
   else if (href.indexOf('tel:') === 0) DP.trackContactClick('phone');
