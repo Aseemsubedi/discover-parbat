@@ -726,6 +726,9 @@
       <p>Fill in a few details and we'll get back to you with everything you need to know.</p>
     </div>
 
+    <!-- Filled in when a trekker arrives from a fixed departure on trekkingpartnersnepal.com -->
+    <div id="departure-note" role="status" hidden style="margin:0 0 24px;padding:16px 18px;background:#eef5f0;border-left:4px solid #1a3d2b;border-radius:8px;color:#1a3d2b;line-height:1.6;scroll-margin-top:110px;"></div>
+
     <div id="contact-form">
       <div class="form-row">
         <div class="form-group">
@@ -1092,6 +1095,54 @@
       })
     });
   }
+
+  // Prefill from a Trekking Partners Nepal fixed departure:
+  // /contact?trek=khopra-danda&start=2026-12-22&days=8  (full departures send next=1 and no date)
+  (function prefillDeparture() {
+    const q = new URLSearchParams(location.search);
+    const slug = q.get('trek') || '';
+    if (!/^[a-z0-9-]{2,50}$/.test(slug)) return;
+
+    // TPN trek slug -> Discover Parbat trek name. Others are built from the slug.
+    const names = {
+      'khopra-danda': 'Khopra Ridge Trek',
+      'poon-hill': 'Poon Hill Trek',
+      'annapurna-north-base-camp': 'Annapurna I Base Camp Trek',
+      'everest-view-trek': 'Everest View Trek'
+    };
+    const name = Object.prototype.hasOwnProperty.call(names, slug)
+      ? names[slug]
+      : slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Trek';
+
+    const start = q.get('start') || '';
+    const days = /^[1-9]\d?$/.test(q.get('days') || '') ? Number(q.get('days')) : 0;
+    const first = /^\d{4}-\d{2}-\d{2}$/.test(start) ? new Date(start + 'T00:00:00Z') : null;
+    const hasDate = first && !isNaN(first) && first.toISOString().slice(0, 10) === start;
+
+    let detail = '';
+    if (hasDate) {
+      const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      const last = new Date(first);
+      last.setUTCDate(last.getUTCDate() + Math.max(days, 1) - 1);
+      detail = fmt(first) + (days > 1 ? ' to ' + fmt(last) + ' (' + days + ' days)' : '');
+      document.getElementById('date').value = start;
+    } else if (q.get('next') === '1') {
+      detail = 'next available date';
+    }
+
+    // The option text is what arrives in the enquiry email and its subject line
+    const label = name + (detail ? ' - fixed departure, ' + detail : '') + ' [via TPN]';
+    const select = document.getElementById('trek');
+    select.add(new Option(label, label), 1);
+    select.value = label;
+
+    const note = document.getElementById('departure-note');
+    const strong = document.createElement('strong');
+    strong.textContent = name + (detail ? ', ' + detail : '');
+    note.append('Your fixed departure: ', strong, '. Add your name, email and group size, and we’ll reply to confirm the details.');
+    note.hidden = false;
+    note.scrollIntoView({ block: 'start' });
+  })();
 
   // FAQ accordion
   function toggleFaq(btn) {
