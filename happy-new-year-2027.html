@@ -44,6 +44,13 @@ body{background:#1a3d2b;color:#f7f4ef;font:18px/1.7 'DM Sans',system-ui,sans-ser
 .play span{display:flex;align-items:center;gap:12px;background:#f7f4ef;color:#1a3d2b;font:600 17px/1 'DM Sans',system-ui,sans-serif;padding:15px 24px 15px 20px;border-radius:99px}
 .play:focus-visible span{outline:3px solid #ffd682;outline-offset:3px}
 .play[hidden]{display:none}
+.end{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;align-content:center;padding:16px;background:rgba(13,33,23,.82)}
+.end[hidden]{display:none}
+.btn{display:inline-block;font:600 17px/1 'DM Sans',system-ui,sans-serif;padding:15px 26px;border-radius:99px;border:1px solid #f7f4ef;background:#f7f4ef;color:#1a3d2b;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:#f7f4ef}
+.btn:hover{background:#ffd682;border-color:#ffd682;color:#1a3d2b}
+.btn:focus-visible{outline:3px solid #ffd682;outline-offset:3px}
+.treks{margin-top:26px}
 .turn{display:none;font-size:15px;color:#c3d6ca;margin-top:12px}
 h1{font:600 clamp(2.3rem,6vw,3.4rem)/1.1 'Cormorant Garamond',Georgia,serif;margin:36px 0 14px;text-wrap:balance}
 .note{max-width:36em;text-wrap:pretty}
@@ -61,20 +68,27 @@ a{color:inherit;text-underline-offset:4px}
       <source src="/photo/happy-new-year-2027.mp4" type="video/mp4">
     </video>
     <button class="play" id="play" type="button"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg>Play with sound</span></button>
+    <div class="end" id="end" hidden>
+      <a class="btn" data-treks href="/treks">See our treks</a>
+      <button class="btn line" id="again" type="button">Watch again</button>
+    </div>
   </div>
   <p class="turn">Turn your phone sideways for the full view.</p>
   <h1>A wish from the Himalaya</h1>
   <p class="note" style="margin-left:auto;margin-right:auto">Wishing you good health, happiness and many more mountains this year. Thank you to everyone who has walked with us in Nepal. And if your trek is still ahead, we look forward to meeting you.</p>
   <p class="sign">Sameer, Discover Parbat</p>
+  <p class="treks"><a class="btn" data-treks href="/treks">See our treks</a></p>
 </main>
 <p class="foot"><a href="/">discoverparbat.com</a> &nbsp;·&nbsp; <a href="mailto:info@discoverparbat.com">info@discoverparbat.com</a></p>
 <script>
 (function(){
-  var v=document.getElementById('film'),b=document.getElementById('play'),sent=false;
+  var v=document.getElementById('film'),b=document.getElementById('play'),e=document.getElementById('end'),sent=false;
   v.controls=false;
   b.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){});});
-  v.addEventListener('play',function(){b.hidden=true;v.controls=true;if(!sent&&window.gtag){sent=true;gtag('event','new_year_video_play');}});
-  v.addEventListener('ended',function(){gtag('event','new_year_video_finish');});
+  v.addEventListener('play',function(){b.hidden=true;e.hidden=true;v.controls=true;if(!sent&&window.gtag){sent=true;gtag('event','new_year_video_play');}});
+  v.addEventListener('ended',function(){e.hidden=false;v.controls=false;gtag('event','new_year_video_finish');});
+  document.getElementById('again').addEventListener('click',function(){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});});
+  document.querySelectorAll('[data-treks]').forEach(function(a){a.addEventListener('click',function(){gtag('event','new_year_see_treks');});});
 })();
 </script>
 </body>
