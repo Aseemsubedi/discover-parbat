@@ -199,7 +199,7 @@ body { line-height: 1.75; }
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© Discover Parbat 2026. All rights reserved.</p>
+    <p>© Discover Parbat 2027. All rights reserved.</p>
     <p class="footer-credit"><span class="footer-credit-label">Developed by</span> <a href="https://anc.com.np" target="_blank" rel="noopener">Aseem &amp; Consulting</a></p>
   </div>
 </footer>
